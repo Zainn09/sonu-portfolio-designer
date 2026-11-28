@@ -445,7 +445,10 @@ function Header({ active }: { active: string }) {
             </div>
             <div className="mega-menu__footer">
               <span>DESIGN × DIGITAL × MOTION</span>
-              <span>01—10 / PORTFOLIO INDEX</span>
+              <span>
+                01—{String(navigation.length).padStart(2, "0")} / PORTFOLIO
+                INDEX
+              </span>
             </div>
           </div>
         </div>
@@ -760,13 +763,15 @@ function Identity() {
 function DisciplineTicker() {
   const disciplines = [
     "UI/UX",
-    "PRODUCT DESIGN",
-    "SAAS / WEB",
+    "SAAS / PRODUCT DESIGN",
+    "WEBSITES",
     "WEB DEVELOPMENT",
-    "PRODUCT IMAGE",
-    "AI-ASSISTED VISUALS",
+    "PRODUCT PHOTOGRAPHY",
+    "AI VISUALS",
+    "UGC-STYLE CONTENT",
     "MOTION",
     "CINEMATIC EDITING",
+    "EXPERIMENTS",
   ];
   return (
     <div className="discipline-ticker">
@@ -1897,10 +1902,10 @@ export default function PortfolioExperience() {
       <Header active={active} />
       <main id="main">
         <Hero />
+        <FeaturedWork />
+        <WorkArchive />
         <Identity />
         <DisciplineTicker />
-        <WorkArchive />
-        <FeaturedWork />
         <Capabilities />
         <BehindFrame />
         <Collaboration />
