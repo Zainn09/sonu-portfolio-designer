@@ -59,6 +59,9 @@ export const metadata: Metadata = {
     shortcut: "/images/favicon.svg",
   },
   robots: { index: true, follow: true },
+  verification: {
+    google: "CSz5cs9aDn_e2MVPmJmAiViMKAgrOn5Xebla9IHrvak",
+  },
 };
 
 export const viewport: Viewport = {
