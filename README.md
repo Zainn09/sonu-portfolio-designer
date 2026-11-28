@@ -23,7 +23,7 @@ Open `http://localhost:3000`.
 - Google Tag Manager is loaded through Next.js `Script` using `NEXT_PUBLIC_GTM_ID` (defaults to `GTM-T5V3BVW6`; set it to an empty value to disable the container). A no-script iframe fallback is included.
 - Google Search Console verification uses the provided token in the root metadata.
 - Vercel Web Analytics and Speed Insights are mounted in the root layout; enable the corresponding products for the deployed Vercel project.
-- Five original field notes are published from `lib/journal.ts`; update their structured content there and review `/journal` plus the generated `/journal/[slug]` routes. These are general design essays, not fabricated personal project histories.
+- Five original, 1,200+ word design guides are published from `lib/journal.ts`; each includes contextual internal and external links, and article word counts and reading times are derived from the content. Review `/journal` plus the generated `/journal/[slug]` routes. These are general design essays, not fabricated personal project histories.
 
 ## Contact form delivery
 
@@ -42,7 +42,7 @@ NEXT_PUBLIC_CONTACT_EMAIL=...
 
 - `/` — portfolio
 - `/work/[slug]` — reusable, clearly labeled project-detail structures generated from `lib/projects.ts`
-- `/journal` and `/journal/[slug]` — five authored field notes and their article pages
+- `/journal` and `/journal/[slug]` — five authored 1,200+ word design guides and their article pages
 - `/api/contact` — validated contact form endpoint
 - `/sitemap.xml` and `/robots.txt` — prepared for `NEXT_PUBLIC_SITE_URL`
 

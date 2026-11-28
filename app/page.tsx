@@ -1,3 +1,4 @@
+import { JournalSection } from "@/components/JournalSection";
 import PortfolioExperience from "@/components/PortfolioExperience";
 import { SITE_URL } from "@/lib/site";
 
@@ -45,7 +46,7 @@ export default function HomePage() {
           __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c"),
         }}
       />
-      <PortfolioExperience />
+      <PortfolioExperience journalSection={<JournalSection />} />
     </>
   );
 }

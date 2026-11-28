@@ -8,12 +8,12 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Journal — Notes from the overlap",
   description:
-    "Five notes from Abdullah / SONU on UI/UX design, SaaS websites, motion, photography, and transparent AI-assisted content.",
+    "Read five practical 1,200-word design guides from Abdullah / SONU on UI/UX, SaaS website design, motion, product photography, and responsible AI-assisted content.",
   alternates: SITE_URL ? { canonical: "/journal" } : undefined,
   openGraph: {
     title: "Journal — Notes from the overlap | SONU",
     description:
-      "Five notes from Abdullah / SONU on product thinking and visual storytelling.",
+      "In-depth, plain-English guides on product thinking and visual storytelling by Abdullah / SONU.",
     type: "website",
     ...(SITE_URL
       ? {
@@ -31,7 +31,7 @@ export default function JournalIndexPage() {
     "@type": "CollectionPage",
     name: "SONU Journal",
     description:
-      "Notes on product design and visual storytelling by Abdullah / SONU.",
+      "Plain-English, long-form design guides on product design and visual storytelling by Abdullah / SONU.",
     ...(SITE_URL ? { url: `${SITE_URL}/journal` } : {}),
     mainEntity: {
       "@type": "ItemList",
@@ -74,8 +74,9 @@ export default function JournalIndexPage() {
             <em>keeping around.</em>
           </h1>
           <p>
-            Short thoughts on making digital products clearer, visual work more
-            intentional, and motion more than decoration.
+            Plain-English guides to making digital products clearer, visual work
+            more intentional, and motion more than decoration. Each note gives
+            you ideas you can use in your next design decision.
           </p>
         </div>
         <div className="journal-index__rule">

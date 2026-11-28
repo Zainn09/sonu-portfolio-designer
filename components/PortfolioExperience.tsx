@@ -6,6 +6,7 @@ import {
   KeyboardEvent as ReactKeyboardEvent,
   PointerEvent as ReactPointerEvent,
   type CSSProperties,
+  type ReactNode,
   useEffect,
   useRef,
   useState,
@@ -20,7 +21,6 @@ import {
 } from "@/components/Icons";
 import { CreativePlayground } from "@/components/CreativePlayground";
 import { FrameLab } from "@/components/FrameLab";
-import { JournalArticleCard } from "@/components/JournalArticleCard";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { SONULogo, SONUSymbol } from "@/components/SONULogo";
 import {
@@ -31,7 +31,6 @@ import {
   type Project,
   type ProjectCategory,
 } from "@/lib/projects";
-import { getPublishedJournalEntries } from "@/lib/journal";
 import { CONTACT_EMAIL, PROJECT_TYPES, SOCIAL_LINKS } from "@/lib/site";
 
 const navigation = [
@@ -1477,48 +1476,6 @@ function SonuLab() {
   );
 }
 
-function JournalSection() {
-  const entries = getPublishedJournalEntries();
-  return (
-    <section
-      className="journal-section section-light"
-      id="journal"
-      aria-labelledby="journal-section-title"
-    >
-      <div className="site-shell">
-        <div className="journal-section__heading" data-reveal>
-          <h2 className="display-heading" id="journal-section-title">
-            Ideas worth
-            <br />
-            <em>keeping around.</em>
-          </h2>
-          <p>
-            Five short field notes on product thinking, websites, imagery,
-            motion, and making AI-assisted work transparent.
-          </p>
-        </div>
-        <div className="journal-section__grid">
-          {entries.map((article, index) => (
-            <JournalArticleCard
-              key={article.slug}
-              article={article}
-              index={index}
-            />
-          ))}
-        </div>
-        <div className="journal-section__foot">
-          <span>
-            {String(entries.length).padStart(2, "0")} NOTES / BY ABDULLAH · SONU
-          </span>
-          <Link className="text-link text-link--ink" href="/journal">
-            READ THE JOURNAL <ArrowIcon />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function ContactForm() {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
@@ -1856,7 +1813,11 @@ function CustomCursor() {
   return <div className="custom-cursor" ref={ref} aria-hidden="true" />;
 }
 
-export default function PortfolioExperience() {
+export default function PortfolioExperience({
+  journalSection,
+}: {
+  journalSection: ReactNode;
+}) {
   const [active, setActive] = useState("");
   useEffect(() => {
     const elements = navigation
@@ -1912,7 +1873,7 @@ export default function PortfolioExperience() {
         <SonuLab />
         <FrameLab />
         <CreativePlayground />
-        <JournalSection />
+        {journalSection}
       </main>
       <ContactAndFooter />
       <CustomCursor />

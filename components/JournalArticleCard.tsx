@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { JournalArticle } from "@/lib/journal";
+import { getJournalReadingMinutes, type JournalArticle } from "@/lib/journal";
 
 const coverNumbers = ["01", "02", "03", "04", "05"];
 
@@ -31,7 +31,7 @@ export function JournalArticleCard({
         </div>
         <div className="journal-card__meta">
           <span>{article.category}</span>
-          <span>{article.readingMinutes} MIN</span>
+          <span>{getJournalReadingMinutes(article)} MIN</span>
         </div>
         <h3>{article.title}</h3>
         <p>{article.excerpt}</p>

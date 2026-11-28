@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SONULogo } from "@/components/SONULogo";
-import { getJournalArticle, getPublishedJournalEntries } from "@/lib/journal";
+import {
+  getJournalArticle,
+  getJournalReadingMinutes,
+  getJournalWordCount,
+  getPublishedJournalEntries,
+} from "@/lib/journal";
 import { SITE_URL } from "@/lib/site";
 
 type ArticlePageProps = { params: Promise<{ slug: string }> };
@@ -51,12 +56,14 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
   const article = getJournalArticle(slug);
   if (!article) notFound();
   const headings = article.body.filter((block) => block.type === "heading");
+  const readingMinutes = getJournalReadingMinutes(article);
   const schema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: article.title,
     description: article.seo.description,
     articleSection: article.category,
+    wordCount: getJournalWordCount(article),
     author: { "@type": "Person", name: "Abdullah", alternateName: "SONU" },
     publisher: { "@type": "Person", name: "Abdullah", alternateName: "SONU" },
     ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
@@ -84,7 +91,7 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
         <div className="journal-article__crumb">
           <Link href="/journal">← ALL NOTES</Link>
           <span>
-            {article.category.toUpperCase()} / {article.readingMinutes} MIN
+            {article.category.toUpperCase()} / {readingMinutes} MIN
           </span>
         </div>
         <header className="journal-article__hero">
@@ -113,7 +120,7 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
             <h1>{article.title}</h1>
             <p>{article.excerpt}</p>
             <div className="journal-article__meta">
-              <span>{article.readingMinutes} MIN READ</span>
+              <span>{readingMinutes} MIN READ</span>
               <span>FIELD NOTE / {article.coverStyle.toUpperCase()}</span>
             </div>
           </div>
@@ -146,7 +153,35 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
                 );
               }
               if (block.type === "paragraph")
-                return <p key={`${block.type}-${index}`}>{block.text}</p>;
+                return (
+                  <p key={`${block.type}-${index}`}>
+                    {block.parts.map((part, partIndex) => {
+                      if (typeof part === "string") return part;
+                      if (part.external)
+                        return (
+                          <a
+                            className="journal-inline-link"
+                            href={part.href}
+                            key={`${part.text}-${partIndex}`}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            {part.text}
+                            <span aria-hidden="true"> ↗</span>
+                          </a>
+                        );
+                      return (
+                        <Link
+                          className="journal-inline-link"
+                          href={part.href}
+                          key={`${part.text}-${partIndex}`}
+                        >
+                          {part.text}
+                        </Link>
+                      );
+                    })}
+                  </p>
+                );
               if (block.type === "quote")
                 return (
                   <blockquote key={`${block.type}-${index}`}>
