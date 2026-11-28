@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   verification: {
-    google: "CSz5cs9aDn_e2MVPmJmAiViMKAgrOn5Xebla9IHrvak",
+    google: "sFCobwdgJ47jkotq4vkO_mTo13ORcuoajMbTo7Y_O_A",
   },
 };
 
