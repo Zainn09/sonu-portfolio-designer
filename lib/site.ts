@@ -1,6 +1,7 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "";
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-T5V3BVW6";
 
 // Add verified profile URLs here before launch. Empty values are intentionally
 // rendered as editable placeholders rather than invented social accounts.

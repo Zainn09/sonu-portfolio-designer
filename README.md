@@ -20,6 +20,8 @@ Open `http://localhost:3000`.
 - Add a portrait at `public/images/sonu-profile.webp` and replace the labeled portrait placeholder in the identity collage.
 - Add real profile URLs in `lib/site.ts` and a verified email through `NEXT_PUBLIC_CONTACT_EMAIL`.
 - Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin before launch. Sitemap, absolute canonical URLs, and structured URL fields are prepared from this value.
+- Google Tag Manager is loaded through Next.js `Script` using `NEXT_PUBLIC_GTM_ID` (defaults to `GTM-T5V3BVW6`; set it to an empty value to disable the container). A no-script iframe fallback is included.
+- Vercel Web Analytics and Speed Insights are mounted in the root layout; enable the corresponding products for the deployed Vercel project.
 - Five original field notes are published from `lib/journal.ts`; update their structured content there and review `/journal` plus the generated `/journal/[slug]` routes. These are general design essays, not fabricated personal project histories.
 
 ## Contact form delivery
