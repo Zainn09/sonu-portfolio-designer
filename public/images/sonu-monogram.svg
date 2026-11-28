@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-labelledby="title">
+  <title id="title">SONU focus-frame monogram</title>
+  <g fill="none" stroke="#080808" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 16H14c-5 0-8 3-8 8s3 8 8 8h6c5 0 8 3 8 8s-3 8-8 8H7"/>
+    <path d="M41 16h-8v8m27-8h-8m8 0v8M33 48v8h8m20-8v8h-8"/>
+    <circle cx="46.5" cy="36" r="8"/>
+  </g>
+</svg>

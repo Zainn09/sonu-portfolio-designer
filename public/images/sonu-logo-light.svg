@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 82" role="img" aria-labelledby="title">
+  <title id="title">SONU — light-background variation</title>
+  <g fill="none" stroke="#F4F2ED" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 15H23c-9 0-15 6-15 14v2c0 8 6 14 15 14h12c9 0 15 6 15 14s-6 14-15 14H8"/>
+    <path d="M72 20H61V9m48 11h11V9M61 58v12h11m37-12v12H98"/>
+    <circle cx="85" cy="45" r="15"/>
+    <path d="M132 73V14l42 59V14"/>
+    <path d="M192 14v39c0 13 7 20 20 20h3c13 0 20-7 20-20V14"/>
+  </g>
+</svg>
