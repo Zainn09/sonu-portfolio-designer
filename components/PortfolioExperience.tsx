@@ -19,6 +19,7 @@ import {
   VolumeOffIcon,
 } from "@/components/Icons";
 import { CreativePlayground } from "@/components/CreativePlayground";
+import { FrameLab } from "@/components/FrameLab";
 import { JournalArticleCard } from "@/components/JournalArticleCard";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { SONULogo, SONUSymbol } from "@/components/SONULogo";
@@ -41,6 +42,7 @@ const navigation = [
   { id: "collaboration", label: "WORKING TOGETHER" },
   { id: "about", label: "ABOUT ABDULLAH" },
   { id: "sonu-lab", label: "THE SONU LAB" },
+  { id: "frame-lab", label: "THE FRAME LAB" },
   { id: "playground", label: "PLAYGROUND" },
   { id: "journal", label: "JOURNAL" },
   { id: "contact", label: "CONTACT" },
@@ -763,15 +765,13 @@ function Identity() {
 function DisciplineTicker() {
   const disciplines = [
     "UI/UX",
-    "SAAS / PRODUCT DESIGN",
-    "WEBSITES",
+    "PRODUCT DESIGN",
+    "SAAS / WEB",
     "WEB DEVELOPMENT",
-    "PRODUCT PHOTOGRAPHY",
-    "AI VISUALS",
-    "UGC-STYLE CONTENT",
+    "PRODUCT IMAGE",
+    "AI-ASSISTED VISUALS",
     "MOTION",
     "CINEMATIC EDITING",
-    "EXPERIMENTS",
   ];
   return (
     <div className="discipline-ticker">
@@ -1910,6 +1910,7 @@ export default function PortfolioExperience() {
         <BehindFrame />
         <Collaboration />
         <SonuLab />
+        <FrameLab />
         <CreativePlayground />
         <JournalSection />
       </main>
