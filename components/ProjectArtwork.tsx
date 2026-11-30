@@ -6,11 +6,11 @@ type ProjectArtworkProps = {
   label?: string;
 };
 
-/** Art-directed visual slots: placeholders are visibly labeled, never presented as client work. */
+/** Original vector-style concept artwork used throughout the SONU portfolio. */
 export function ProjectArtwork({
   kind,
   className = "",
-  label = "MEDIA SLOT / REPLACE",
+  label = "SONU / CONCEPT STUDY",
 }: ProjectArtworkProps) {
   return (
     <div
@@ -24,8 +24,8 @@ export function ProjectArtwork({
       {kind === "interface" && (
         <div className="art-interface">
           <div className="art-interface__top">
-            <span>INTERFACE STUDY / STRUCTURE</span>
-            <b>SONU / CONCEPT</b>
+            <span>EVERYDAY / WORKSPACE</span>
+            <b>WEEK 04</b>
           </div>
           <div className="art-interface__body">
             <div className="art-interface__side">
@@ -35,11 +35,11 @@ export function ProjectArtwork({
               <i />
             </div>
             <div className="art-interface__main">
-              <small>HIERARCHY / FLOW</small>
+              <small>TODAY / 4 PROJECTS</small>
               <strong>
-                One clear
+                Make room for
                 <br />
-                <em>next step.</em>
+                <em>real work.</em>
               </strong>
               <div className="art-interface__rows">
                 <i />
@@ -48,7 +48,7 @@ export function ProjectArtwork({
                 <i />
               </div>
               <div className="art-interface__action">
-                COMPONENT / SLOT <b>↗</b>
+                OPEN WEEKLY PLAN <b>↗</b>
               </div>
             </div>
           </div>
@@ -56,46 +56,46 @@ export function ProjectArtwork({
       )}
       {kind === "product" && (
         <div className="art-product">
-          <span className="art-product__index">PRODUCT / EXPERIENCE</span>
+          <span className="art-product__index">PAUSE / PRODUCT FLOW</span>
           <div className="art-product__orbit" />
           <div className="art-product__circle">
-            <b>01</b>
+            <b>02</b>
             <i />
           </div>
           <div className="art-product__copy">
-            <small>PRODUCT THINKING</small>
+            <small>WEEKLY RHYTHM</small>
             <strong>
-              Make the
+              Plan less.
               <br />
-              <em>useful feel.</em>
+              <em>Make space.</em>
             </strong>
-            <span>VISUAL / CONCEPT SLOT</span>
+            <span>FOCUS / 2026</span>
           </div>
         </div>
       )}
       {kind === "website" && (
         <div className="art-website">
           <div className="art-website__top">
-            <span>WEBSITE / PAGE STUDY</span>
-            <span>LAYOUT / SLOT</span>
+            <span>PLAIN SIGHT / PRODUCT PAGE</span>
+            <span>SAAS / 2026</span>
           </div>
           <div className="art-website__title">
-            <small>PRODUCT WEBSITE / CONCEPT</small>
+            <small>TEAM WORKSPACE / OVERVIEW</small>
             <strong>
-              A clearer
+              Make the
               <br />
-              <em>way through.</em>
+              <em>complex</em> clear.
             </strong>
-            <span>MESSAGING / TO BE REPLACED</span>
+            <span>ONE PAGE / ONE PROMISE</span>
           </div>
           <div className="art-website__frame">
             <i />
             <i />
             <i />
-            <b>SCREEN / PLACEHOLDER</b>
+            <b>WEEKLY WORKSPACE</b>
           </div>
           <div className="art-website__bottom">
-            PAGE STRUCTURE <span>RESPONSIVE DESIGN / SLOT</span>
+            PRODUCT / SAAS <span>STORY / 01</span>
           </div>
         </div>
       )}
@@ -105,16 +105,16 @@ export function ProjectArtwork({
             <i />
             <i />
             <i />
-            <span>DEVELOPMENT / PREVIEW SLOT</span>
+            <span>THE LOCAL / DIGITAL STUDIO</span>
           </div>
           <div className="art-development__layout">
-            <small>BUILD / RESPONSIVE</small>
+            <small>RESPONSIVE / THREE BREAKPOINTS</small>
             <strong>
-              Designed
+              One idea
               <br />
-              to work
+              on every
               <br />
-              <em>everywhere.</em>
+              <em>screen.</em>
             </strong>
             <div className="art-development__rows">
               <i />
@@ -123,7 +123,7 @@ export function ProjectArtwork({
             </div>
           </div>
           <div className="art-development__mobile">
-            <span>MOBILE / SLOT</span>
+            <span>MENU / MOBILE</span>
             <b />
             <i />
             <i />
@@ -133,7 +133,7 @@ export function ProjectArtwork({
       {kind === "photography" && (
         <div className="art-photography">
           <span className="art-photography__top">
-            PRODUCT IMAGE / ART DIRECTION SLOT
+            LIGHT, HELD / STILL-LIFE STUDY
           </span>
           <div className="art-photography__beam" />
           <div className="art-photography__shape">
@@ -142,11 +142,11 @@ export function ProjectArtwork({
           </div>
           <div className="art-photography__caption">
             <strong>
-              Light finds
+              Glass catches
               <br />
-              <em>the form.</em>
+              <em>the light.</em>
             </strong>
-            <span>REPLACE WITH ORIGINAL PHOTOGRAPH</span>
+            <span>OLIVE / STONE / AMBER</span>
           </div>
           <span className="art-photography__cross">+</span>
         </div>
@@ -154,13 +154,15 @@ export function ProjectArtwork({
       {kind === "ugc" && (
         <div className="art-ugc">
           <div className="art-ugc__frame">
-            <span>AI-ASSISTED VISUAL / CONCEPT</span>
+            <span>NO SCRIPT / FORMAT STUDY</span>
             <strong>
-              Story
+              A story
               <br />
-              in a <em>second.</em>
+              without
+              <br />
+              <em>borrowed trust.</em>
             </strong>
-            <i>FORMAT STUDY — NOT A TESTIMONIAL</i>
+            <i>FICTIONAL SCENE — NOT A TESTIMONIAL</i>
             <b>▶</b>
           </div>
           <div className="art-ugc__filmstrip">
@@ -175,15 +177,13 @@ export function ProjectArtwork({
       )}
       {kind === "motion" && (
         <div className="art-motion">
-          <span className="art-motion__top">TYPE / PACE / FEELING</span>
+          <span className="art-motion__top">AFTERIMAGE / 00:06</span>
           <div className="art-motion__line" />
           <strong>
             MOVE<span>.</span>
           </strong>
-          <span className="art-motion__bottom">
-            MOTION STUDY / REPLACE WITH APPROVED EDIT
-          </span>
-          <i className="art-motion__ghost">FRAME</i>
+          <span className="art-motion__bottom">TYPE / PACE / PAUSE</span>
+          <i className="art-motion__ghost">PAUSE</i>
         </div>
       )}
     </div>

@@ -5,7 +5,8 @@ import { ArrowIcon } from "@/components/Icons";
 
 /** Server-rendered so long-form article copy stays out of the homepage client bundle. */
 export function JournalSection() {
-  const entries = getPublishedJournalEntries();
+  const allEntries = getPublishedJournalEntries();
+  const entries = allEntries.slice(0, 3);
 
   return (
     <section
@@ -21,8 +22,8 @@ export function JournalSection() {
             <em>keeping around.</em>
           </h2>
           <p>
-            Five practical, long-form guides on UI/UX design, SaaS websites,
-            motion, product photography, and responsible AI-assisted content.
+            Ten plain-English guides cover AI product design, accessibility,
+            SaaS, web performance, visual storytelling, and portfolio SEO.
           </p>
         </div>
         <div className="journal-section__grid">
@@ -36,7 +37,7 @@ export function JournalSection() {
         </div>
         <div className="journal-section__foot">
           <span>
-            {String(entries.length).padStart(2, "0")} GUIDES / BY ABDULLAH ·
+            {String(allEntries.length).padStart(2, "0")} GUIDES / BY ABDULLAH ·
             SONU
           </span>
           <Link className="text-link text-link--ink" href="/journal">

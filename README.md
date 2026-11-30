@@ -1,6 +1,6 @@
 # SONU — multidisciplinary creative portfolio
 
-A responsive, art-directed portfolio for Abdullah (SONU), built with Next.js App Router, React, and TypeScript. The experience includes a keyboard-accessible mega menu, an editorial project index and feature carousel, six interactive capabilities, an experiments playground, original SONU Lab and Behind the Frame sections, and five journal articles. Project content is held in `lib/projects.ts`; the initial project pages and gallery art are explicitly marked as replaceable conceptual placeholders, not client work.
+A responsive, art-directed portfolio for Abdullah (SONU), built with Next.js App Router, React, and TypeScript. The experience includes a keyboard-accessible mega menu, an editorial project index and feature carousel, six interactive capabilities, an experiments playground, original SONU Lab and Behind the Frame sections, and ten published journal articles. Project content lives in `lib/projects.ts`; the case studies are presented as self-initiated design concepts, not client commissions or documented commercial results.
 
 ## Run locally
 
@@ -17,13 +17,13 @@ Open `http://localhost:3000`.
 - Replace conceptual artwork in `components/ProjectArtwork.tsx` with approved images or video.
 - Add the approved hero showreel at `public/media/sonu-hero-showreel.mp4`. The site uses `public/images/sonu-hero-poster.webp` and `public/images/sonu-hero-mobile-poster.webp` as responsive poster/fallbacks.
 - Custom SVG brand assets are in `public/images/sonu-logo.svg`, `sonu-logo-light.svg`, `sonu-monogram.svg`, and `favicon.svg`.
-- Add a portrait at `public/images/sonu-profile.webp` and replace the labeled portrait placeholder in the identity collage.
+- Add an authentic portrait at `public/images/sonu-profile.webp` when Abdullah wants a personal photo in the identity collage; the current artwork is an abstract brand card rather than a fabricated portrait.
 - Add real profile URLs in `lib/site.ts` and a verified email through `NEXT_PUBLIC_CONTACT_EMAIL`.
-- Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin before launch. Sitemap, absolute canonical URLs, and structured URL fields are prepared from this value.
+- The canonical production origin defaults to `https://sonu-designer.vercel.app` (the supplied domain). Set `NEXT_PUBLIC_SITE_URL` to override it. The sitemap, robots file, canonical URLs, and structured data use this normalized origin.
 - Google Tag Manager is loaded through Next.js `Script` using `NEXT_PUBLIC_GTM_ID` (defaults to `GTM-T5V3BVW6`; set it to an empty value to disable the container). A no-script iframe fallback is included.
 - Google Search Console verification uses the provided token in the root metadata.
 - Vercel Web Analytics and Speed Insights are mounted in the root layout; enable the corresponding products for the deployed Vercel project.
-- Five original, 1,200+ word design guides are published from `lib/journal.ts`; each includes contextual internal and external links, and article word counts and reading times are derived from the content. Review `/journal` plus the generated `/journal/[slug]` routes. These are general design essays, not fabricated personal project histories.
+- Ten original, 1,200+ word design guides are published from `lib/journal.ts` and `lib/journal-additions.ts`; each includes search metadata, structured takeaways, a responsive table, and contextual internal and external links. Article word counts and reading times are derived from the content. These are general design guides, not fabricated personal project histories.
 
 ## Contact form delivery
 
@@ -41,10 +41,11 @@ NEXT_PUBLIC_CONTACT_EMAIL=...
 ## Routes
 
 - `/` — portfolio
-- `/work/[slug]` — reusable, clearly labeled project-detail structures generated from `lib/projects.ts`
-- `/journal` and `/journal/[slug]` — five authored 1,200+ word design guides and their article pages
+- `/work/[slug]` — self-initiated design concepts generated from `lib/projects.ts` and explicitly distinguished from client work
+- `/journal` and `/journal/[slug]` — ten authored 1,200+ word design guides and their article pages
 - `/api/contact` — validated contact form endpoint
-- `/sitemap.xml` and `/robots.txt` — prepared for `NEXT_PUBLIC_SITE_URL`
+- `/sitemap.xml` and `/robots.txt` — generated from the confirmed HTTPS production origin, project pages, and published articles
+- `/manifest.webmanifest` — compact app name, theme color, and brand icon metadata
 
 ## Quality checks
 

@@ -24,39 +24,39 @@ const frameSlides: FrameSlide[] = [
     title: "PRODUCT",
     headline: "Surface, light, and a point of view.",
     artwork: "photography",
-    note: "Product imagery placeholder — replace with an original photograph.",
+    note: "A still-life direction study using glass, stone, and a single sharp highlight.",
   },
   {
     number: "002",
     title: "MOTION",
     headline: "Typography with a sense of timing.",
     artwork: "motion",
-    note: "Motion study placeholder — replace with an approved animation or edit.",
+    note: "A typography loop built around clear timing, a short pause, and one final reveal.",
   },
   {
     number: "003",
     title: "CINEMATIC",
     headline: "Let one frame suggest the next.",
     artwork: "product",
-    note: "Cinematic frame placeholder — replace with original footage.",
+    note: "A cinematic composition study using one moving shape to suggest the next frame.",
   },
   {
     number: "004",
     title: "AI / UGC",
     headline: "A format is not a testimonial.",
     artwork: "ugc",
-    note: "AI-assisted concept placeholder — no real customer is represented.",
+    note: "A fictional creator-format storyboard. No real customer, endorsement, or personal result is represented.",
   },
   {
     number: "005",
     title: "EXPERIMENT",
     headline: "Follow the unexpected detail.",
     artwork: "website",
-    note: "Visual experiment placeholder — replace with your own exploration.",
+    note: "A layout study that follows one visual detail from its first frame to its last.",
   },
 ];
 
-/** Restored carousel from the original portfolio; every visual remains a labeled slot. */
+/** A carousel of original vector-style concept art and clear, non-client studies. */
 export function FrameLab() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -111,9 +111,9 @@ export function FrameLab() {
             </h2>
           </div>
           <p>
-            Photography, AI-assisted concepts, motion, and cinematic edits sit
-            together here—not as a list, but as a living sequence. Every preview
-            is a replaceable placeholder.
+            Photography direction, motion, and visual storytelling sit together
+            here—not as a list, but as a sequence of self-initiated studies.
+            Each frame explores a different creative decision.
           </p>
         </div>
         <div
@@ -137,8 +137,8 @@ export function FrameLab() {
             kind={current.artwork}
             label={
               current.title === "AI / UGC"
-                ? "AI-ASSISTED / NOT A TESTIMONIAL"
-                : "VISUAL PLACEHOLDER / REPLACE"
+                ? "FICTIONAL FORMAT / NOT A TESTIMONIAL"
+                : `${current.title} / CONCEPT STUDY`
             }
           />
           <div className="frame-lab__shade" />

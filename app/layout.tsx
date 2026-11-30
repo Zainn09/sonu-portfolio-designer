@@ -12,10 +12,9 @@ import "./globals.css";
 import "./editorial-overrides.css";
 import { GTM_ID, SITE_URL } from "@/lib/site";
 
-const siteTitle =
-  "SONU (Abdullah) | UI/UX Designer, Product Designer & Visual Storyteller";
+const siteTitle = "Abdullah / SONU | UI/UX, Product & Web Designer";
 const siteDescription =
-  "Explore Abdullah, known as SONU: a multidisciplinary digital creative across UI/UX and product design, SaaS websites, web development, product photography, AI-assisted content, motion graphics, and cinematic editing.";
+  "Explore UI/UX and product design, SaaS websites, web development, product photography, and motion by Abdullah, known as SONU.";
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
               url: "/images/sonu-hero-poster.webp",
               width: 1600,
               height: 900,
-              alt: "Cinematic studio still created as a temporary SONU showreel poster",
+              alt: "A cinematic contact sheet and camera lens with a lime accent, representing SONU's design and visual storytelling practice",
             },
           ],
         }
@@ -52,13 +51,32 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    ...(SITE_URL ? { images: ["/images/sonu-hero-poster.webp"] } : {}),
+    ...(SITE_URL
+      ? {
+          images: [
+            {
+              url: "/images/sonu-hero-poster.webp",
+              alt: "A cinematic contact sheet and camera lens with a lime accent, representing SONU's design and visual storytelling practice",
+            },
+          ],
+        }
+      : {}),
   },
   icons: {
     icon: "/images/favicon.svg",
     shortcut: "/images/favicon.svg",
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   verification: {
     google: "sFCobwdgJ47jkotq4vkO_mTo13ORcuoajMbTo7Y_O_A",
   },

@@ -20,67 +20,67 @@ type Filter = (typeof filters)[number];
 const experiments: Experiment[] = [
   {
     number: "01",
-    title: "Soft focus study",
-    medium: "LIGHT / IMAGE",
+    title: "Olive / hard light",
+    medium: "STILL LIFE / IMAGE",
     category: "IMAGE",
     artwork: "photography",
-    note: "A placeholder for a future study in light, surface, and product form.",
+    note: "A single object, one hard shadow, and a green reflection create a compact art-direction study.",
   },
   {
     number: "02",
-    title: "Type finds its pace",
+    title: "Six seconds of pause",
     medium: "MOTION / TYPE",
     category: "MOTION",
     artwork: "motion",
-    note: "A typographic motion sketch. Replace with an original animation.",
+    note: "A short typographic sequence uses one reveal and a deliberate pause instead of constant movement.",
   },
   {
     number: "03",
-    title: "One clear next step",
-    medium: "INTERFACE / FLOW",
+    title: "Everyday / this week",
+    medium: "INTERFACE / PRODUCT",
     category: "INTERFACE",
     artwork: "interface",
-    note: "An interface composition, shown as a design exercise—not a shipped product.",
+    note: "A dashboard study makes priorities, focus time, and the next useful action easy to scan.",
   },
   {
     number: "04",
-    title: "A format, not a face",
-    medium: "AI-ASSISTED / CONCEPT",
+    title: "No Script / format study",
+    medium: "AI / UGC / DISCLOSURE",
     category: "AI / UGC",
     artwork: "ugc",
-    note: "A synthetic-content format study. No real person or customer claim is represented.",
+    note: "A fictional short-form storyboard keeps a casual creator format separate from real reviews and testimonials.",
   },
   {
     number: "05",
-    title: "The object in space",
-    medium: "PRODUCT / IMAGE",
-    category: "IMAGE",
+    title: "Pause / make space",
+    medium: "PRODUCT / FLOW",
+    category: "INTERFACE",
     artwork: "product",
-    note: "A replaceable product-art direction slot for an original image series.",
+    note: "A weekly planning flow favors realistic pacing, quick capture, and an easy way to adjust the plan.",
   },
   {
     number: "06",
-    title: "A page in three frames",
-    medium: "WEBSITE / INTERACTION",
+    title: "Plain Sight / one promise",
+    medium: "WEBSITE / SAAS",
     category: "INTERFACE",
     artwork: "website",
-    note: "A responsive website layout idea. Replace with real screens and copy.",
+    note: "A product-page concept introduces one clear benefit before expanding into features and details.",
   },
   {
     number: "07",
-    title: "Cut on the feeling",
-    medium: "EDIT / MOTION",
-    category: "MOTION",
+    title: "The Local / three screens",
+    medium: "WEB / RESPONSIVE",
+    category: "INTERFACE",
     artwork: "development",
-    note: "A visual placeholder for a short edit shaped around a single feeling.",
+    note: "A studio-site layout reflows its story across desktop, tablet, and mobile sizes.",
   },
   {
     number: "08",
-    title: "Small system, big mood",
+    title: "Afterimage / last frame",
     medium: "VISUAL / EXPERIMENT",
     category: "IMAGE",
     artwork: "photography",
-    note: "An open slot for visual experimentation. Add an original personal study.",
+    note: "An abstract still-life frame explores material, negative space, and a single sharp accent.",
   },
 ];
 
@@ -100,7 +100,9 @@ export function CreativePlayground() {
       <div className="site-shell">
         <div className="playground__intro" data-reveal>
           <div>
-            <span className="eyebrow">A VISUAL PLAYGROUND / NO BRIEF</span>
+            <span className="eyebrow">
+              A VISUAL PLAYGROUND / PERSONAL STUDIES
+            </span>
             <h2 className="display-heading" id="playground-title">
               Not everything
               <br />
@@ -108,9 +110,8 @@ export function CreativePlayground() {
             </h2>
           </div>
           <p>
-            A little room for light, type, interfaces, and moving images to be
-            curious. These are clearly marked concept slots—not completed client
-            work.
+            Small experiments for light, type, interfaces, and storytelling.
+            Each frame is a self-initiated concept, not a client commission.
           </p>
         </div>
         <div className="playground__toolbar">
@@ -132,7 +133,7 @@ export function CreativePlayground() {
             ))}
           </div>
           <span aria-live="polite">
-            {String(visibleExperiments.length).padStart(2, "0")} / CONCEPTUAL
+            {String(visibleExperiments.length).padStart(2, "0")} / PERSONAL
             STUDIES
           </span>
         </div>
@@ -142,11 +143,7 @@ export function CreativePlayground() {
               <div className="experiment-card__visual">
                 <ProjectArtwork
                   kind={experiment.artwork}
-                  label={
-                    experiment.category === "AI / UGC"
-                      ? "AI-ASSISTED CONCEPT / NOT A TESTIMONIAL"
-                      : "VISUAL EXPERIMENT / PLACEHOLDER"
-                  }
+                  label={`${experiment.title.toUpperCase()} / STUDY`}
                 />
                 <span className="experiment-card__number">
                   {experiment.number}
@@ -157,7 +154,7 @@ export function CreativePlayground() {
               </div>
               <div className="experiment-card__meta">
                 <span>{experiment.category}</span>
-                <span>PERSONAL STUDY SLOT</span>
+                <span>PERSONAL / 2026</span>
               </div>
               <h3>{experiment.title}</h3>
               <p>{experiment.note}</p>
@@ -165,8 +162,8 @@ export function CreativePlayground() {
           ))}
         </div>
         <p className="playground__note">
-          <span aria-hidden="true">✳</span> Replace each frame with an original
-          experiment before presenting it as personal work.
+          <span aria-hidden="true">✳</span> Independent studies in digital
+          design, image-making, and motion. No client results are implied.
         </p>
       </div>
     </section>

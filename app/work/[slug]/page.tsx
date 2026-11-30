@@ -20,17 +20,37 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return { title: "Project frame not found" };
   return {
-    title: `${project.title} — ${project.discipline}`,
-    description: `${project.description} A clearly marked, replaceable project framework for Abdullah / SONU.`,
+    title: project.seoTitle,
+    description: project.seoDescription,
     alternates: SITE_URL ? { canonical: `/work/${project.slug}` } : undefined,
     openGraph: {
       title: `${project.title} | SONU`,
-      description: project.description,
+      description: project.seoDescription,
       type: "article",
       ...(SITE_URL
         ? {
             url: `${SITE_URL}/work/${project.slug}`,
-            images: ["/images/sonu-hero-poster.webp"],
+            images: [
+              {
+                url: "/images/sonu-hero-poster.webp",
+                alt: `${project.title}, a self-initiated design concept by SONU`,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.seoTitle} | SONU`,
+      description: project.seoDescription,
+      ...(SITE_URL
+        ? {
+            images: [
+              {
+                url: "/images/sonu-hero-poster.webp",
+                alt: `${project.title}, a self-initiated design concept by SONU`,
+              },
+            ],
           }
         : {}),
     },
@@ -52,6 +72,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.seoDescription,
+    genre: project.discipline,
+    creator: { "@type": "Person", name: "Abdullah", alternateName: "SONU" },
+    dateModified: project.updatedAt,
+    isAccessibleForFree: true,
+    ...(SITE_URL ? { url: `${SITE_URL}/work/${project.slug}` } : {}),
+  };
 
   return (
     <main className="work-detail">
@@ -77,7 +109,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
         <section className="work-detail__hero" aria-labelledby="project-title">
           <div className="work-detail__hero-copy">
-            <span className="eyebrow">{project.discipline} / PROJECT SLOT</span>
+            <span className="eyebrow">
+              {project.discipline} / PERSONAL CONCEPT
+            </span>
             <h1 id="project-title">
               {project.title}
               <em>.</em>
@@ -91,7 +125,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="work-detail__hero-visual">
             <ProjectArtwork
               kind={project.artwork}
-              label="CONCEPT ONLY / REPLACE WITH REAL PROJECT MEDIA"
+              label="SELF-INITIATED VISUAL STUDY"
             />
           </div>
         </section>
@@ -102,28 +136,28 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
           <div>
             <span>ROLE</span>
-            <b>ADD VERIFIED ROLE</b>
+            <b>{project.role}</b>
           </div>
           <div>
             <span>DELIVERABLES</span>
-            <b>ADD ACTUAL DELIVERABLES</b>
+            <b>{project.deliverables}</b>
           </div>
           <div>
             <span>STATUS</span>
-            <b>PLACEHOLDER / NOT CLIENT WORK</b>
+            <b>SELF-INITIATED CONCEPT</b>
           </div>
         </div>
         <div className="work-detail__notice">
           <i className="acid-dot" />
           <p>
-            This page is a reusable case-study structure, not a completed
-            project. Replace the copy, media, role, and outcomes with
-            Abdullah&apos;s real work before publishing it as a case study.
+            A self-initiated concept study by Abdullah / SONU—not a client
+            commission. The exploration is shared as design work; no commercial
+            or performance outcomes are claimed.
           </p>
         </div>
         <div className="work-detail__body">
           <aside className="work-detail__toc">
-            <span>IN THIS CASE STUDY</span>
+            <span>IN THIS CONCEPT</span>
             <ol>
               {sectionTitles.map(([number, title, key]) => (
                 <li key={key}>
@@ -145,7 +179,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <div className="work-detail__media-slot">
                       <ProjectArtwork
                         kind={project.artwork}
-                        label="FINAL WORK SLOT / APPROVED MEDIA"
+                        label="FINAL CONCEPT / SONU STUDY"
                       />
                     </div>
                   )}
@@ -182,6 +216,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Link href="/">BACK TO SONU ↗</Link>
         </div>
       </footer>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
+      />
     </main>
   );
 }

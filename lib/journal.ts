@@ -1,3 +1,5 @@
+import { additionalJournalEntries } from "./journal-additions";
+
 export type JournalCategory =
   | "UI/UX Design"
   | "Product Design"
@@ -5,7 +7,12 @@ export type JournalCategory =
   | "Creative Process"
   | "Motion & Editing"
   | "Photography"
-  | "AI / Visual Content";
+  | "AI / Visual Content"
+  | "AI & Product Design"
+  | "Accessibility"
+  | "Conversion Design"
+  | "Web Performance"
+  | "Portfolio & SEO";
 
 export type JournalCoverStyle = "ux" | "saas" | "motion" | "photography" | "ai";
 
@@ -13,24 +20,42 @@ export type JournalInlinePart =
   | string
   | { type: "link"; text: string; href: string; external?: boolean };
 
+export type JournalColumn = {
+  title: string;
+  text: string;
+  bullets: string[];
+};
+
 export type JournalBlock =
   | { type: "heading"; level: 2 | 3; text: string }
   | { type: "paragraph"; parts: JournalInlinePart[] }
   | { type: "quote"; text: string; attribution?: string }
-  | { type: "list"; items: string[] };
+  | { type: "list"; items: string[] }
+  | { type: "columns"; columns: JournalColumn[] }
+  | {
+      type: "table";
+      caption: string;
+      headers: string[];
+      rows: string[][];
+    };
 
 export type JournalArticle = {
   slug: string;
   title: string;
-  shortTitle: string;
   excerpt: string;
   category: JournalCategory;
   coverStyle: JournalCoverStyle;
-  coverLabel: string;
+  featuredImage?: string;
+  featuredImageAlt?: string;
   publishedAt?: string;
   updatedAt?: string;
   body: JournalBlock[];
-  seo: { title: string; description: string };
+  seo: {
+    title: string;
+    description: string;
+    primaryKeyword: string;
+    secondaryKeywords: string[];
+  };
   status: "draft" | "published";
 };
 
@@ -49,6 +74,15 @@ const h2 = (text: string): JournalBlock => ({
 });
 const quote = (text: string): JournalBlock => ({ type: "quote", text });
 const list = (...items: string[]): JournalBlock => ({ type: "list", items });
+const columns = (...items: JournalColumn[]): JournalBlock => ({
+  type: "columns",
+  columns: items,
+});
+const tableBlock = (
+  caption: string,
+  headers: string[],
+  rows: string[][],
+): JournalBlock => ({ type: "table", caption, headers, rows });
 const internalLink = (text: string, href: string): JournalInlinePart => ({
   type: "link",
   text,
@@ -62,18 +96,26 @@ const externalLink = (text: string, href: string): JournalInlinePart => ({
 });
 
 export const journalEntries: JournalArticle[] = [
+  ...additionalJournalEntries,
   {
     slug: "start-with-the-moment-not-the-screen",
     title: "UI/UX Design Starts with the User, Not the Screen",
-    shortTitle: "THE PERSON / THE SCREEN",
     excerpt:
       "Great UI/UX design starts with a real task. Learn how user goals, clear flows, helpful research, and accessible interfaces turn a screen into a better experience.",
     category: "UI/UX Design",
     coverStyle: "ux",
-    coverLabel: "A USER FLOW IS A STORY",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
     status: "published",
     seo: {
       title: "UI/UX Design: Start with the User, Not the Screen",
+      primaryKeyword: "UI/UX design process",
+      secondaryKeywords: [
+        "user-centered design",
+        "UX research",
+        "usability testing",
+        "accessible interface design",
+      ],
       description:
         "A practical guide to user-centered UI/UX design: understand the task, map the flow, build clear hierarchy, test early, and design for accessibility.",
     },
@@ -152,6 +194,32 @@ export const journalEntries: JournalArticle[] = [
       p(
         "The first release is not the final truth about an experience. Look for patterns in questions, failed tasks, and places where people leave. Pair numbers with real context when you can. A click rate might show that a button is used, but a conversation can explain whether people understood it. Treat feedback as a way to improve the product, not as a score for the designer.",
       ),
+      h2("Quick reference: connect the need to the next step"),
+      columns(
+        {
+          title: "Understand the task",
+          text: "Begin with the situation, the goal, and the limits around the task. This keeps early decisions grounded in what people need to do.",
+          bullets: ["Name one user goal.", "List one important uncertainty."],
+        },
+        {
+          title: "Check the experience",
+          text: "Use a small flow or prototype to see whether the next action is understandable before polishing every screen.",
+          bullets: [
+            "Include errors and empty states.",
+            "Record what changed after testing.",
+          ],
+        },
+      ),
+      tableBlock(
+        "A simple UI/UX design review",
+        ["Stage", "Ask", "Look for"],
+        [
+          ["Goal", "What is the person trying to do?", "A clear user outcome"],
+          ["Flow", "What happens next?", "A sensible sequence"],
+          ["Interface", "What needs attention now?", "Readable hierarchy"],
+          ["Test", "Where did someone hesitate?", "Evidence for a revision"],
+        ],
+      ),
       linkedP(
         "If you are working on a product website as well as an interface, continue with ",
         internalLink(
@@ -167,15 +235,22 @@ export const journalEntries: JournalArticle[] = [
   {
     slug: "a-saas-website-should-explain-one-thing-at-a-time",
     title: "SaaS Website Design: Explain One Thing at a Time",
-    shortTitle: "ONE THING / AT A TIME",
     excerpt:
       "A practical guide to SaaS website design, from a clear product promise to useful proof, calm page structure, and an honest next step.",
     category: "SaaS & Website Design",
     coverStyle: "saas",
-    coverLabel: "PRODUCT / PAGE / PURPOSE",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
     status: "published",
     seo: {
       title: "SaaS Website Design: Explain One Thing at a Time",
+      primaryKeyword: "SaaS website design",
+      secondaryKeywords: [
+        "SaaS landing page",
+        "B2B website design",
+        "product messaging",
+        "website conversion design",
+      ],
       description:
         "Learn a simple SaaS website design approach for clearer messaging, stronger product pages, useful proof, accessibility, and honest conversion paths.",
     },
@@ -256,6 +331,36 @@ export const journalEntries: JournalArticle[] = [
       p(
         "Read the page from top to bottom without explaining it to yourself. Can you say what the product does after the first screen? Do the examples make the promise more concrete? Is the price or next step easy to find? Ask someone unfamiliar with the product to do the same. If they have to guess, treat that as useful feedback. You do not have to fix everything at once; choose the confusion that blocks the most important decision.",
       ),
+      h2("Quick reference: explain, support, invite"),
+      columns(
+        {
+          title: "Explain the offer",
+          text: "State who the product helps, what it does, and what practical change a visitor can expect to explore.",
+          bullets: ["Use one direct promise.", "Show a real workflow."],
+        },
+        {
+          title: "Support the decision",
+          text: "Use accurate details and proof that match the claim, then offer a next step that fits the visitor's readiness.",
+          bullets: [
+            "Answer common objections.",
+            "Keep the call to action honest.",
+          ],
+        },
+      ),
+      tableBlock(
+        "A useful SaaS landing-page content plan",
+        ["Section", "Visitor question", "Useful response"],
+        [
+          ["Hero", "What is this?", "Audience and clear product promise"],
+          ["Workflow", "How does it help?", "A concrete product example"],
+          ["Proof", "Can I trust this?", "Verifiable facts and context"],
+          [
+            "Next step",
+            "What happens now?",
+            "A clear demo, trial, or contact route",
+          ],
+        ],
+      ),
       linkedP(
         "For a related look at the product experience behind the page, read ",
         internalLink(
@@ -271,15 +376,22 @@ export const journalEntries: JournalArticle[] = [
   {
     slug: "motion-is-timing-before-it-is-transition",
     title: "Motion Design Is Timing Before It Is Transition",
-    shortTitle: "TIMING / BEFORE TRANSITION",
     excerpt:
       "A practical guide to motion design and editing: use movement to clarify a story, guide attention, and make digital interactions feel more understandable.",
     category: "Motion & Editing",
     coverStyle: "motion",
-    coverLabel: "PACE / PAUSE / PURPOSE",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
     status: "published",
     seo: {
       title: "Motion Design: Timing Before Transition",
+      primaryKeyword: "motion design",
+      secondaryKeywords: [
+        "motion graphics",
+        "animation timing",
+        "interface animation",
+        "video editing principles",
+      ],
       description:
         "Explore practical motion design and video editing principles: timing, hierarchy, interface feedback, reduced motion, and movement with a clear purpose.",
     },
@@ -362,6 +474,48 @@ export const journalEntries: JournalArticle[] = [
       p(
         "When a motion choice feels impressive, ask what changed for the viewer. If the answer is clear, keep testing it. If the answer is only that the animation looks expensive, try a simpler version. Sometimes the strongest direction is a crisp cut, a short fade, or no movement at all. Choosing less can be a confident design decision when it helps the message arrive without noise.",
       ),
+      h2("Quick reference: choose motion by its job"),
+      columns(
+        {
+          title: "Interface motion",
+          text: "Use small changes to connect a control with the response it caused, and let people continue without needless delay.",
+          bullets: ["Confirm an action.", "Respect reduced-motion settings."],
+        },
+        {
+          title: "Editorial motion",
+          text: "Use cuts, holds, and reveals to give a short story rhythm while keeping captions and the main message easy to follow.",
+          bullets: [
+            "Keep one focal point per beat.",
+            "Leave room for a pause.",
+          ],
+        },
+      ),
+      tableBlock(
+        "Motion decisions at a glance",
+        ["Purpose", "Good cue", "Review question"],
+        [
+          [
+            "Confirm",
+            "A fast, subtle state change",
+            "Can someone tell the action worked?",
+          ],
+          [
+            "Connect",
+            "A transition between related states",
+            "Does the movement explain the relationship?",
+          ],
+          [
+            "Emphasize",
+            "A measured reveal or pause",
+            "Does the message remain the focus?",
+          ],
+          [
+            "Reduce",
+            "A still or low-motion alternative",
+            "Is the content still clear without animation?",
+          ],
+        ],
+      ),
       linkedP(
         "If you are starting with the product flow underneath the animation, read ",
         internalLink(
@@ -380,15 +534,22 @@ export const journalEntries: JournalArticle[] = [
   {
     slug: "the-product-photo-starts-before-the-shutter",
     title: "Product Photography Starts Before the Shutter",
-    shortTitle: "LIGHT / SURFACE / FORM",
     excerpt:
       "A practical product photography guide to visual intent, lighting, composition, color, editing, and images that help people understand what they may buy.",
     category: "Photography",
     coverStyle: "photography",
-    coverLabel: "LIGHT FINDS THE FORM",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
     status: "published",
     seo: {
       title: "Product Photography: Plan Before the Shutter",
+      primaryKeyword: "product photography",
+      secondaryKeywords: [
+        "product lighting",
+        "ecommerce product images",
+        "product photography tips",
+        "image art direction",
+      ],
       description:
         "Learn product photography basics: set a visual goal, shape light, compose with purpose, edit with care, and plan images for real product pages.",
     },
@@ -466,6 +627,47 @@ export const journalEntries: JournalArticle[] = [
       p(
         "Before calling a shoot complete, review the images as a set and ask what a new viewer can learn. Can they recognize the product? Can they see the material and scale? Does the scene match the real offer? Do the crops work on a phone? A few careful questions can reveal a missing frame while the camera is still ready. That is why product photography starts before the shutter: the strongest image is designed around what someone needs to see.",
       ),
+      h2("Quick reference: plan the frame and the full set"),
+      columns(
+        {
+          title: "Before the shoot",
+          text: "Decide what the image needs to communicate and prepare light, props, surfaces, and crops around that purpose.",
+          bullets: [
+            "Write a one-line visual brief.",
+            "Prepare a useful shot list.",
+          ],
+        },
+        {
+          title: "After the shoot",
+          text: "Choose frames that answer real product questions, then edit for consistency without changing the product's appearance.",
+          bullets: [
+            "Check color against the real item.",
+            "Export for each placement.",
+          ],
+        },
+      ),
+      tableBlock(
+        "A practical product photography shot list",
+        ["Frame", "What it explains", "Check before publishing"],
+        [
+          [
+            "Hero view",
+            "What the product looks like",
+            "The full object reads clearly",
+          ],
+          [
+            "Detail",
+            "Material, finish, or feature",
+            "The crop preserves useful context",
+          ],
+          ["Scale", "Size and proportion", "The reference is accurate"],
+          [
+            "In use",
+            "How it fits a real situation",
+            "The scene does not overpromise",
+          ],
+        ],
+      ),
       linkedP(
         "For the page that will hold those images, explore ",
         internalLink(
@@ -481,15 +683,22 @@ export const journalEntries: JournalArticle[] = [
   {
     slug: "ai-assisted-content-should-not-borrow-trust",
     title: "AI Content and UGC: Keep Trust in the Picture",
-    shortTitle: "AI / HONESTY / TRUST",
     excerpt:
       "A plain-English guide to AI-assisted content and UGC-style video: disclose synthetic work, respect real people, and keep product claims honest.",
     category: "AI / Visual Content",
     coverStyle: "ai",
-    coverLabel: "MAKE THE METHOD CLEAR",
+    publishedAt: "2026-11-28",
+    updatedAt: "2026-11-28",
     status: "published",
     seo: {
       title: "AI Content and UGC: Design for Trust",
+      primaryKeyword: "AI UGC content",
+      secondaryKeywords: [
+        "AI-assisted marketing content",
+        "synthetic media disclosure",
+        "UGC video",
+        "responsible AI content",
+      ],
       description:
         "Learn how to use AI-assisted content and UGC-style video without misleading people: disclose synthetic work, respect rights, and keep claims honest.",
     },
@@ -566,6 +775,51 @@ export const journalEntries: JournalArticle[] = [
       p(
         "A strong idea does not need to pretend that a fictional person is a real customer. Clear authorship can make a piece more memorable because it gives the audience a reason to trust the presentation. People may be curious about how a visual was made. They may appreciate a direct explanation. They can still enjoy the story while knowing what is real, what is synthetic, and what the product can do.",
       ),
+      h2("Quick reference: make the source easy to understand"),
+      columns(
+        {
+          title: "Synthetic content",
+          text: "Treat generated people and scenes as creative material, not as proof that a customer used or endorsed something.",
+          bullets: [
+            "Label fictional scenes clearly.",
+            "Check the content after generation.",
+          ],
+        },
+        {
+          title: "Real people",
+          text: "Use real voices and likenesses only with informed permission and a clear agreement about where the content will appear.",
+          bullets: [
+            "Keep the person's meaning intact.",
+            "Document usage permission.",
+          ],
+        },
+      ),
+      tableBlock(
+        "A responsible AI and UGC review",
+        ["Question", "If the answer is no", "Safer next step"],
+        [
+          [
+            "Is the source clear?",
+            "A viewer may assume it is real",
+            "Add a visible disclosure",
+          ],
+          [
+            "Is the person represented fairly?",
+            "The likeness or story may be misused",
+            "Get permission or fictionalize",
+          ],
+          [
+            "Can the claim be supported?",
+            "The message may mislead",
+            "Verify, qualify, or remove it",
+          ],
+          [
+            "Will context survive a crop?",
+            "A label may disappear",
+            "Place context in the asset",
+          ],
+        ],
+      ),
       linkedP(
         "For Google's broader advice on useful content, see its ",
         externalLink(
@@ -590,6 +844,16 @@ export function getJournalWordCount(article: Pick<JournalArticle, "body">) {
     .map((block) => {
       if (block.type === "heading" || block.type === "quote") return block.text;
       if (block.type === "list") return block.items.join(" ");
+      if (block.type === "columns")
+        return block.columns
+          .map((column) =>
+            [column.title, column.text, ...column.bullets].join(" "),
+          )
+          .join(" ");
+      if (block.type === "table")
+        return [block.caption, ...block.headers, ...block.rows.flat()].join(
+          " ",
+        );
       return block.parts
         .map((part) => (typeof part === "string" ? part : part.text))
         .join(" ");

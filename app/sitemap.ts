@@ -3,23 +3,29 @@ import { journalEntries } from "@/lib/journal";
 import { projects } from "@/lib/projects";
 import { SITE_URL } from "@/lib/site";
 
+function sitemapDate(value?: string) {
+  if (!value) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Avoid publishing a fabricated production domain. Set NEXT_PUBLIC_SITE_URL
-  // to enable canonical, absolute sitemap entries before deployment.
+  // Absolute sitemap URLs require the real canonical origin. The confirmed
+  // production domain is the default; NEXT_PUBLIC_SITE_URL can override it.
   if (!SITE_URL) return [];
 
-  const lastModified = new Date();
   return [
-    { url: SITE_URL, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
     ...projects.map((project) => ({
       url: `${SITE_URL}/work/${project.slug}`,
-      lastModified,
+      ...(sitemapDate(project.updatedAt)
+        ? { lastModified: sitemapDate(project.updatedAt) }
+        : {}),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     {
       url: `${SITE_URL}/journal`,
-      lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -27,9 +33,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((article) => article.status === "published")
       .map((article) => ({
         url: `${SITE_URL}/journal/${article.slug}`,
-        lastModified: article.updatedAt
-          ? new Date(article.updatedAt)
-          : lastModified,
+        ...(sitemapDate(article.updatedAt)
+          ? { lastModified: sitemapDate(article.updatedAt) }
+          : {}),
         changeFrequency: "yearly" as const,
         priority: 0.6,
       })),

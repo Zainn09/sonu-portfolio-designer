@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Journal — Notes from the overlap",
   description:
-    "Read five practical 1,200-word design guides from Abdullah / SONU on UI/UX, SaaS website design, motion, product photography, and responsible AI-assisted content.",
+    "Read ten practical design guides from Abdullah / SONU on AI product design, accessibility, SaaS landing pages, web performance, motion, photography, and portfolio SEO.",
   alternates: SITE_URL ? { canonical: "/journal" } : undefined,
   openGraph: {
     title: "Journal — Notes from the overlap | SONU",
@@ -18,7 +18,28 @@ export const metadata: Metadata = {
     ...(SITE_URL
       ? {
           url: `${SITE_URL}/journal`,
-          images: ["/images/sonu-hero-poster.webp"],
+          images: [
+            {
+              url: "/images/sonu-hero-poster.webp",
+              alt: "SONU's editorial visual identity for practical design notes",
+            },
+          ],
+        }
+      : {}),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Journal — Notes from the overlap | SONU",
+    description:
+      "In-depth, plain-English guides on product thinking and visual storytelling by Abdullah / SONU.",
+    ...(SITE_URL
+      ? {
+          images: [
+            {
+              url: "/images/sonu-hero-poster.webp",
+              alt: "SONU's editorial visual identity for practical design notes",
+            },
+          ],
         }
       : {}),
   },

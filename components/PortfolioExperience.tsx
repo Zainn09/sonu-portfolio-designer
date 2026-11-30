@@ -410,7 +410,7 @@ function Header({ active }: { active: string }) {
                 className="mega-menu__group"
                 aria-labelledby="menu-frames-title"
               >
-                <h3 id="menu-frames-title">03 / PROJECT SLOTS</h3>
+                <h3 id="menu-frames-title">03 / PROJECT STUDIES</h3>
                 <div className="mega-menu__project-list">
                   {featuredProjects.slice(0, 3).map((project) => (
                     <Link
@@ -613,8 +613,10 @@ function Hero() {
             {videoReady
               ? "SHOWREEL / PLAYING"
               : videoError
-                ? "SHOWREEL / POSTER FALLBACK"
-                : "SHOWREEL SLOT / POSTER FALLBACK"}
+                ? "STILL FRAME / VISUAL DIRECTION"
+                : videoAvailable
+                  ? "SHOWREEL / LOADING"
+                  : "SONU / VISUAL DIRECTION"}
           </span>
         </div>
       </div>
@@ -632,8 +634,8 @@ function Hero() {
                   ? "Play showreel"
                   : "Pause showreel"
                 : paused
-                  ? "Resume hero poster motion"
-                  : "Pause hero poster motion"
+                  ? "Play the visual frame"
+                  : "Pause the visual frame"
           }
           onClick={togglePlayback}
           disabled={!videoAvailable && reducedMotion}
@@ -641,25 +643,15 @@ function Hero() {
         >
           {paused ? <PlayIcon /> : <PauseIcon />}
         </IconButton>
-        <IconButton
-          label={
-            videoReady
-              ? muted
-                ? "Unmute showreel"
-                : "Mute showreel"
-              : "Showreel sound unavailable"
-          }
-          onClick={toggleSound}
-          disabled={!videoReady}
-          pressed={!muted}
-        >
-          {muted ? <VolumeOffIcon /> : <VolumeIcon />}
-        </IconButton>
-        {!videoAvailable && (
-          <span className="hero__slot-hint">
-            Add approved footage at <code>/media/sonu-hero-showreel.mp4</code>
-          </span>
-        )}
+        {videoReady ? (
+          <IconButton
+            label={muted ? "Unmute showreel" : "Mute showreel"}
+            onClick={toggleSound}
+            pressed={!muted}
+          >
+            {muted ? <VolumeOffIcon /> : <VolumeIcon />}
+          </IconButton>
+        ) : null}
       </div>
       <a className="hero__scroll" href="#work">
         <span>SCROLL TO ENTER</span>
@@ -691,36 +683,39 @@ function Identity() {
         <div className="identity__layout">
           <div
             className="identity__collage"
-            aria-label="Replaceable editorial collage for Abdullah's portrait and work"
+            aria-label="Editorial collage of UI, motion, and product-design studies"
           >
             <div className="identity__collage-note identity__collage-note--top">
               A CREATIVE PRACTICE / 001—006
             </div>
             <div className="identity__mini identity__mini--interface">
-              <ProjectArtwork kind="interface" label="INTERFACE / SLOT" />
+              <ProjectArtwork kind="interface" label="EVERYDAY / WORKSPACE" />
             </div>
             <div
               className="identity__portrait"
               role="img"
-              aria-label="Portrait placeholder for Abdullah; replace before launch"
+              aria-label="Abstract SONU identity card, not a literal portrait"
             >
               <div className="identity__portrait-mark">
                 A<span>.</span>
               </div>
               <div className="identity__portrait-copy">
-                <span>PORTRAIT SLOT / REPLACE WITH ABDULLAH</span>
+                <span>ABDULLAH / SONU</span>
                 <b>
-                  THE PERSON
+                  THE PRACTICE
                   <br />
                   BEHIND SONU.
                 </b>
               </div>
             </div>
             <div className="identity__mini identity__mini--motion">
-              <ProjectArtwork kind="motion" label="MOTION / SLOT" />
+              <ProjectArtwork kind="motion" label="AFTERIMAGE / TYPE STUDY" />
             </div>
             <div className="identity__mini identity__mini--photo">
-              <ProjectArtwork kind="photography" label="IMAGE / SLOT" />
+              <ProjectArtwork
+                kind="photography"
+                label="LIGHT, HELD / STILL LIFE"
+              />
             </div>
             <div className="identity__collage-note identity__collage-note--bottom">
               INTERFACES / IMAGES / MOTION
@@ -742,7 +737,7 @@ function Identity() {
               <svg viewBox="0 0 200 24" aria-hidden="true">
                 <path d="M3 16c39-12 64-13 94-8 27 5 45 7 67 1 14-4 23-7 32-6" />
               </svg>
-              <small>SIGNATURE-STYLE PLACEHOLDER / REPLACE WITH YOUR OWN</small>
+              <small>SONU / DIGITAL + VISUAL PRACTICE</small>
             </div>
             <a className="text-link text-link--ink" href="#process">
               HOW I APPROACH THE WORK <ArrowIcon />
@@ -799,30 +794,30 @@ function ResponsiveSitePreview() {
           <i />
           <i />
           <i />
-          <span>WEBSITE SCREEN / CONCEPT MOCKUP</span>
+          <span>PLAIN SIGHT / WEBSITE STUDY</span>
           <b>↗</b>
         </div>
         <div className="responsive-preview__page">
           <div className="responsive-preview__nav">
-            <b>PRODUCT / LOGO SLOT</b>
-            <span>PLATFORM</span>
+            <b>PLAIN SIGHT</b>
+            <span>WORKSPACE</span>
             <span>HOW IT WORKS</span>
-            <span>ABOUT</span>
-            <i>GET STARTED ↗</i>
+            <span>PRICING</span>
+            <i>VIEW DEMO ↗</i>
           </div>
           <div className="responsive-preview__hero-copy">
-            <small>SAAS WEBSITE / DESIGN STUDY</small>
+            <small>TEAM WORKSPACE / PRODUCT SITE</small>
             <h3>
               Make the
               <br />
               <em>complex</em> clear.
             </h3>
             <p>
-              A responsive page structure, ready for real product messaging and
-              imagery.
+              One calm home for planning work, sharing updates, and seeing what
+              comes next.
             </p>
             <span>
-              EXPLORE THE EXPERIENCE <b>↗</b>
+              EXPLORE THE WORKSPACE <b>↗</b>
             </span>
           </div>
           <div className="responsive-preview__page-art">
@@ -830,17 +825,17 @@ function ResponsiveSitePreview() {
               <i />
               <i />
               <i />
-              <b>PRODUCT SCREEN / REPLACE</b>
+              <b>WEEKLY WORKSPACE</b>
               <span>01</span>
             </div>
             <div className="responsive-preview__page-line" />
             <div className="responsive-preview__page-label">
-              PAGE STRUCTURE
-              <br />/ VISUAL SLOT
+              FEATURE / 01
+              <br />/ WEEKLY VIEW
             </div>
           </div>
           <div className="responsive-preview__page-foot">
-            <span>PRODUCT / WEBSITE</span>
+            <span>SAAS / PRODUCT PAGE</span>
             <span>SCROLL TO EXPLORE ↓</span>
           </div>
         </div>
@@ -848,7 +843,7 @@ function ResponsiveSitePreview() {
       <div className="responsive-preview__phones">
         <div className="responsive-preview__phone">
           <div className="responsive-preview__phone-notch" />
-          <span>PRODUCT / MOBILE</span>
+          <span>PLAIN SIGHT / MOBILE</span>
           <h4>
             Make the
             <br />
@@ -863,12 +858,12 @@ function ResponsiveSitePreview() {
         </div>
         <div className="responsive-preview__phone responsive-preview__phone--second">
           <div className="responsive-preview__phone-notch" />
-          <span>PRODUCT / MOBILE</span>
+          <span>PLAIN SIGHT / MOBILE</span>
           <div className="responsive-preview__phone-screen">
             <i />
             <i />
             <i />
-            <b>FLOW / SLOT</b>
+            <b>FLOW / FOCUS</b>
           </div>
           <h4>
             From thought
@@ -880,8 +875,7 @@ function ResponsiveSitePreview() {
         </div>
       </div>
       <div className="responsive-preview__warning">
-        <i className="acid-dot" /> CONCEPT MOCKUP / REPLACE WITH AN ACTUAL
-        PROJECT, SITE, AND MOBILE SCREENS
+        <i className="acid-dot" /> PLAIN SIGHT / RESPONSIVE WEBSITE STUDY
       </div>
     </div>
   );
@@ -933,16 +927,16 @@ function FeaturedWork() {
             </h2>
           </div>
           <p>
-            One full frame at a time. These are project slots, not invented
-            client work—replace the concepts with your real projects and
-            approved media.
+            A closer look at a few self-initiated concepts across product,
+            website, image, and motion. These are personal design studies, not
+            client commissions.
           </p>
         </div>
         <div
           className="spotlight__carousel"
           role="region"
           aria-roledescription="carousel"
-          aria-label="Featured project placeholders. Use arrow keys to move between projects."
+          aria-label="Featured design concepts. Use arrow keys to move between studies."
           tabIndex={0}
           onKeyDown={onKeyDown}
         >
@@ -963,7 +957,7 @@ function FeaturedWork() {
               <ProjectArtwork
                 key={project.slug}
                 kind={project.artwork}
-                label="CONCEPT / REPLACE WITH REAL PROJECT MEDIA"
+                label={project.note}
               />
             )}
             <div className="spotlight__stage-caption">
@@ -987,8 +981,8 @@ function FeaturedWork() {
             <h3>{project.title}</h3>
             <p>{project.description}</p>
             <div className="spotlight__meta">
-              <span>ROLE / TO BE ADDED</span>
-              <span>SCOPE / TO BE ADDED</span>
+              <span>ROLE / SELF-INITIATED</span>
+              <span>FOCUS / {project.discipline.toUpperCase()}</span>
             </div>
             <div className="spotlight__bottom">
               <Link
@@ -1029,7 +1023,7 @@ function FeaturedWork() {
           </div>
         </div>
         <div className="spotlight__foot">
-          <span>FEATURED PROJECT / PLACEHOLDER</span>
+          <span>FEATURED CONCEPT / {project.number}</span>
           <a href="#work">
             VIEW THE FULL ARCHIVE <ArrowIcon />
           </a>
@@ -1088,8 +1082,7 @@ function WorkArchive() {
           ))}
         </div>
         <div className="archive__count" aria-live="polite">
-          {String(visible.length).padStart(2, "0")} PROJECT SLOTS / REPLACE WITH
-          VERIFIED WORK
+          {String(visible.length).padStart(2, "0")} SELF-INITIATED STUDIES
         </div>
         <div className="archive__grid">
           {visible.map((project, index) => (
@@ -1097,8 +1090,8 @@ function WorkArchive() {
           ))}
         </div>
         <p className="archive__fineprint">
-          <span className="acid-dot" /> Every visual is a temporary layout
-          study. No work is represented as a completed client project.
+          <span className="acid-dot" /> Each project is a self-initiated design
+          study, shared as a concept rather than client work.
         </p>
       </div>
     </section>
@@ -1111,11 +1104,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <Link
         href={`/work/${project.slug}`}
         className="project-card__link"
-        aria-label={`Open ${project.title} project placeholder`}
+        aria-label={`Open ${project.title} self-initiated concept`}
         data-cursor="VIEW"
       >
         <div className="project-card__media">
-          <ProjectArtwork kind={project.artwork} label="MEDIA SLOT / REPLACE" />
+          <ProjectArtwork kind={project.artwork} label={project.note} />
           <span className="project-card__open">
             OPEN FRAME <ArrowIcon />
           </span>
@@ -1124,7 +1117,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <span>
             {project.number} / {project.discipline}
           </span>
-          <span>PROJECT SLOT ↗</span>
+          <span>OPEN CONCEPT ↗</span>
         </div>
         <h3>{project.title}</h3>
       </Link>
@@ -1209,7 +1202,7 @@ function Capabilities() {
               ))}
             </div>
             <div className="services__related">
-              <span>RELATED PROJECT SLOTS</span>
+              <span>RELATED CONCEPTS</span>
               {current.projectSlugs.map((slug) => {
                 const project = projects.find((item) => item.slug === slug);
                 return project ? (
@@ -1223,10 +1216,10 @@ function Capabilities() {
           <div className="services__visual">
             <ProjectArtwork
               kind={current.artwork}
-              label="EXAMPLE / PLACEHOLDER"
+              label={`${current.title} / CONCEPT`}
             />
             <span className="services__visual-note">
-              VISUAL DIRECTION / SLOT
+              VISUAL DIRECTION / STUDY
             </span>
           </div>
         </div>
@@ -1656,14 +1649,12 @@ function ContactForm() {
       >
         {message}
       </p>
-      <div className="contact-form__direct">
-        <span>DIRECT EMAIL</span>
-        {CONTACT_EMAIL ? (
+      {CONTACT_EMAIL ? (
+        <div className="contact-form__direct">
+          <span>DIRECT EMAIL</span>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL} ↗</a>
-        ) : (
-          <b>ADD A VERIFIED EMAIL BEFORE LAUNCH</b>
-        )}
-      </div>
+        </div>
+      ) : null}
     </form>
   );
 }
@@ -1677,7 +1668,7 @@ function SocialLinks() {
             {link.label} <ArrowIcon />
           </a>
         ) : (
-          <span key={link.label}>{link.label} / ADD URL</span>
+          <span key={link.label}>{link.label} / NOT LINKED</span>
         ),
       )}
     </div>
@@ -1720,7 +1711,7 @@ function ContactAndFooter() {
             <ContactForm />
           </div>
           <div className="contact__social">
-            <span>ELSEWHERE / ADD VERIFIED PROFILES</span>
+            <span>ELSEWHERE / SOCIAL PROFILES</span>
             <SocialLinks />
           </div>
         </div>
