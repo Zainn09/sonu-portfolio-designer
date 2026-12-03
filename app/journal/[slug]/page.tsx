@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JournalCover } from "@/components/JournalCover";
+import { JournalDiagram } from "@/components/JournalDiagram";
 import { SONULogo } from "@/components/SONULogo";
 import {
   getJournalArticle,
@@ -97,6 +98,13 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
       ...article.seo.secondaryKeywords,
     ].join(", "),
     wordCount: getJournalWordCount(article),
+    ...(SITE_URL
+      ? {
+          image: article.featuredImage
+            ? `${SITE_URL}${article.featuredImage}`
+            : `${SITE_URL}/journal/${article.slug}/opengraph-image`,
+        }
+      : {}),
     author: { "@type": "Person", name: "Abdullah", alternateName: "SONU" },
     publisher: { "@type": "Person", name: "Abdullah", alternateName: "SONU" },
     ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
@@ -233,6 +241,16 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
                       </section>
                     ))}
                   </div>
+                );
+              if (block.type === "diagram")
+                return (
+                  <JournalDiagram
+                    id={`${slug}-${index}`}
+                    key={`${block.type}-${index}`}
+                    title={block.title}
+                    description={block.description}
+                    steps={block.steps}
+                  />
                 );
               if (block.type === "table")
                 return (

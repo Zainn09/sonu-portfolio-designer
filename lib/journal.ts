@@ -1,3 +1,4 @@
+import { growthJournalEntries } from "./journal-growth-articles";
 import { additionalJournalEntries } from "./journal-additions";
 
 export type JournalCategory =
@@ -26,12 +27,20 @@ export type JournalColumn = {
   bullets: string[];
 };
 
+export type JournalDiagramStep = { title: string; detail: string };
+
 export type JournalBlock =
   | { type: "heading"; level: 2 | 3; text: string }
   | { type: "paragraph"; parts: JournalInlinePart[] }
   | { type: "quote"; text: string; attribution?: string }
   | { type: "list"; items: string[] }
   | { type: "columns"; columns: JournalColumn[] }
+  | {
+      type: "diagram";
+      title: string;
+      description: string;
+      steps: JournalDiagramStep[];
+    }
   | {
       type: "table";
       caption: string;
@@ -96,6 +105,7 @@ const externalLink = (text: string, href: string): JournalInlinePart => ({
 });
 
 export const journalEntries: JournalArticle[] = [
+  ...growthJournalEntries,
   ...additionalJournalEntries,
   {
     slug: "start-with-the-moment-not-the-screen",
@@ -850,6 +860,12 @@ export function getJournalWordCount(article: Pick<JournalArticle, "body">) {
             [column.title, column.text, ...column.bullets].join(" "),
           )
           .join(" ");
+      if (block.type === "diagram")
+        return [
+          block.title,
+          block.description,
+          ...block.steps.flatMap((step) => [step.title, step.detail]),
+        ].join(" ");
       if (block.type === "table")
         return [block.caption, ...block.headers, ...block.rows.flat()].join(
           " ",

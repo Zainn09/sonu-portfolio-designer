@@ -22,8 +22,8 @@ export function JournalSection() {
             <em>keeping around.</em>
           </h2>
           <p>
-            Ten plain-English guides cover AI product design, accessibility,
-            SaaS, web performance, visual storytelling, and portfolio SEO.
+            Twelve plain-English guides cover content strategy, UX writing, AI
+            product design, accessibility, SaaS, performance, and more.
           </p>
         </div>
         <div className="journal-section__grid">

@@ -1492,3 +1492,104 @@ body {
     min-width: 500px;
   }
 }
+
+/* Original accessible SVG process diagrams used in the new journal guides. */
+.journal-diagram {
+  margin: 36px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #e9e8e1;
+}
+.journal-diagram__heading {
+  padding: 19px 20px 0;
+}
+.journal-diagram__heading > span {
+  color: rgba(8, 8, 8, 0.52);
+  font: 8px var(--mono);
+  letter-spacing: 0.04em;
+}
+.journal-diagram__heading h3 {
+  margin: 10px 0 7px;
+  font-size: clamp(21px, 2.3vw, 30px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.journal-diagram__heading p {
+  max-width: 640px;
+  margin: 0;
+  color: rgba(8, 8, 8, 0.65);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.journal-diagram__graphic {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.journal-diagram__graphic:focus-visible {
+  outline-color: #596112;
+}
+.journal-diagram__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 620px;
+  padding: 0 6px;
+}
+.journal-diagram__card {
+  fill: var(--paper);
+  stroke: rgba(8, 8, 8, 0.22);
+  stroke-width: 1.5px;
+}
+.journal-diagram__connector {
+  fill: none;
+  stroke: #858a80;
+  stroke-width: 2px;
+}
+.journal-diagram__number {
+  fill: var(--ink);
+}
+.journal-diagram__number-text {
+  fill: var(--acid);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+.journal-diagram__step-title {
+  fill: var(--ink);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+}
+.journal-diagram__step-detail {
+  fill: rgba(8, 8, 8, 0.62);
+  font-family: var(--display);
+  font-size: 10px;
+}
+.journal-diagram__accent {
+  stroke: #858a80;
+  stroke-linecap: square;
+  stroke-width: 2px;
+}
+.journal-diagram__caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0 20px 18px;
+  color: rgba(8, 8, 8, 0.58);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.journal-diagram__caption span {
+  color: #68713e;
+}
+@media (max-width: 680px) {
+  .journal-diagram__heading {
+    padding: 17px 16px 0;
+  }
+  .journal-diagram__svg {
+    min-width: 720px;
+  }
+  .journal-diagram__caption {
+    padding: 0 16px 16px;
+  }
+}

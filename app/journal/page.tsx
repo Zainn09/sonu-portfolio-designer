@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Journal — Notes from the overlap",
   description:
-    "Read ten practical design guides from Abdullah / SONU on AI product design, accessibility, SaaS landing pages, web performance, motion, photography, and portfolio SEO.",
+    "Read twelve practical design guides from Abdullah / SONU on content strategy, UX writing, AI product design, accessibility, SaaS, web performance, and visual storytelling.",
   alternates: SITE_URL ? { canonical: "/journal" } : undefined,
   openGraph: {
     title: "Journal — Notes from the overlap | SONU",

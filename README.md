@@ -1,6 +1,6 @@
 # SONU — multidisciplinary creative portfolio
 
-A responsive, art-directed portfolio for Abdullah (SONU), built with Next.js App Router, React, and TypeScript. The experience includes a keyboard-accessible mega menu, an editorial project index and feature carousel, six interactive capabilities, an experiments playground, original SONU Lab and Behind the Frame sections, and ten published journal articles. Project content lives in `lib/projects.ts`; the case studies are presented as self-initiated design concepts, not client commissions or documented commercial results.
+A responsive, art-directed portfolio for Abdullah (SONU), built with Next.js App Router, React, and TypeScript. The experience includes a keyboard-accessible mega menu, an editorial project index and feature carousel, six interactive capabilities, an experiments playground, original SONU Lab and Behind the Frame sections, and twelve published journal articles. Project content lives in `lib/projects.ts`; the case studies are presented as self-initiated design concepts, not client commissions or documented commercial results.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ Open `http://localhost:3000`.
 - Google Tag Manager is loaded through Next.js `Script` using `NEXT_PUBLIC_GTM_ID` (defaults to `GTM-T5V3BVW6`; set it to an empty value to disable the container). A no-script iframe fallback is included.
 - Google Search Console verification uses the provided token in the root metadata.
 - Vercel Web Analytics and Speed Insights are mounted in the root layout; enable the corresponding products for the deployed Vercel project.
-- Ten original, 1,200+ word design guides are published from `lib/journal.ts` and `lib/journal-additions.ts`; each includes search metadata, structured takeaways, a responsive table, and contextual internal and external links. Article word counts and reading times are derived from the content. These are general design guides, not fabricated personal project histories.
+- Twelve original, 1,200+ word design guides are published from `lib/journal.ts`, `lib/journal-additions.ts`, and `lib/journal-growth-articles.ts`; each includes search metadata, structured takeaways, a responsive table, and contextual internal and external links. Two newer guides also include original responsive SVG process diagrams. Article word counts and reading times are derived from the content. These are general design guides, not fabricated personal project histories.
 
 ## Contact form delivery
 
@@ -42,7 +42,7 @@ NEXT_PUBLIC_CONTACT_EMAIL=...
 
 - `/` — portfolio
 - `/work/[slug]` — self-initiated design concepts generated from `lib/projects.ts` and explicitly distinguished from client work
-- `/journal` and `/journal/[slug]` — ten authored 1,200+ word design guides and their article pages
+- `/journal` and `/journal/[slug]` — twelve authored 1,200+ word design guides and their article pages
 - `/api/contact` — validated contact form endpoint
 - `/sitemap.xml` and `/robots.txt` — generated from the confirmed HTTPS production origin, project pages, and published articles
 - `/manifest.webmanifest` — compact app name, theme color, and brand icon metadata
